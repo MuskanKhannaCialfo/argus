@@ -13,6 +13,12 @@ Every agent loads context in this order, each layer narrowing the last:
 3. **The university playbook** (`secondary-brain/<cc>/<slug>.md`) — site-specific
    instructions for the target university.
 
+> **Cold start.** If the task gives only a **URL** and no playbook exists yet for
+> that university, the [crawler](crawler.md) first decides how to crawl, then
+> **creates the playbook** (`secondary-brain/<cc>/<slug>.md`) from the
+> [template](../template/university-template.md) and writes it — before extracting
+> any values. See "Bootstrap" in [crawler.md](crawler.md).
+
 ## The four roles
 
 | Role | File | Responsibility | Touches |
