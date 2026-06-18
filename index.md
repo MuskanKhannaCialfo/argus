@@ -5,7 +5,7 @@ in each country's registry under [secondary-brain/](secondary-brain/).
 
 | Country | Registry path | Universities |
 |---|---|---|
-| Singapore (sg) | [secondary-brain/sg/index.md](secondary-brain/sg/index.md) | 0 |
+| Singapore (sg) | [secondary-brain/sg/index.md](secondary-brain/sg/index.md) | 1 |
 | United Kingdom (uk) | [secondary-brain/uk/index.md](secondary-brain/uk/index.md) | 0 |
 | United States (us) | [secondary-brain/us/index.md](secondary-brain/us/index.md) | 0 |
 

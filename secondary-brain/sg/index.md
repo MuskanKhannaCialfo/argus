@@ -4,6 +4,7 @@ Universities with playbooks in this country. One row per university.
 
 | University | Playbook | Status | Last verified |
 |---|---|---|---|
+| National University of Singapore | [nus.md](nus.md) | draft | 2026-06-18 |
 
 ## Status legend
 
