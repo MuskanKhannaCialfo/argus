@@ -52,6 +52,24 @@ A playbook flagged `needs-repair` is re-scraped only after
 6. Optionally seed [ground-truth/<cc>/<slug>.md](ground-truth/README.md).
 7. Commit separately: `feat: add <university> playbook`.
 
+## Governance (don't rely on memory — the hooks enforce it)
+
+The rules in this file are also machine-enforced:
+
+- **Agents** (Claude Code): a PreToolUse hook
+  ([.claude/hooks/argus_guard.py](.claude/hooks/argus_guard.py), wired in
+  `.claude/settings.json`) blocks Write/Edit of non-markdown content files and
+  rejects plans/source playbooks with missing or invalid front matter.
+- **Humans:** the same checks run as a git pre-commit hook. **Enable once per
+  clone:**
+
+  ```sh
+  git config core.hooksPath .githooks
+  ```
+
+- Operational summary + checklists live in the
+  [argus-maintenance skill](.claude/skills/argus-maintenance/SKILL.md).
+
 ## Adding a field
 
 Do **not** invent fields ad hoc. Update

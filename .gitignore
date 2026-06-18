@@ -9,4 +9,7 @@ Thumbs.db
 .idea/
 .vscode/
 
+# Per-user Claude Code settings (machine-local)
+.claude/settings.local.json
+
 # This is a markdown knowledge base — nothing to build or compile.

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Argus governance pre-commit hook (for humans).
+# Enable once per clone:  git config core.hooksPath .githooks
+# Mirrors the Claude Code PreToolUse guard so manual edits follow the same rules.
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+GUARD="$ROOT/.claude/hooks/argus_guard.py"
+
+if [ ! -f "$GUARD" ]; then
+  echo "argus pre-commit: guard script missing at $GUARD" >&2
+  exit 0
+fi
+
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 "$GUARD" --staged
+else
+  echo "argus pre-commit: python3 not found; skipping governance checks" >&2
+  exit 0
+fi
