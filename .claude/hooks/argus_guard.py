@@ -120,6 +120,59 @@ def check(relpath, content):
     return errors
 
 
+def registry_warnings(root):
+    """Repo-wide consistency warnings (never block). Returns list of strings."""
+    warnings = []
+    sb = os.path.join(root, "secondary-brain")
+    if not os.path.isdir(sb):
+        return warnings
+
+    # Declared counts in root index.md: rows like "| Singapore (sg) | ... | 1 |".
+    declared = {}
+    idx = os.path.join(root, "index.md")
+    if os.path.isfile(idx):
+        with open(idx, encoding="utf-8") as f:
+            for line in f:
+                m = re.search(r"\(([a-z]{2})\)\s*\|.*\|\s*(\d+)\s*\|\s*$", line)
+                if m:
+                    declared[m.group(1)] = int(m.group(2))
+
+    for cc in sorted(os.listdir(sb)):
+        ccdir = os.path.join(sb, cc)
+        if not os.path.isdir(ccdir):
+            continue
+        # University folders = subdirs containing plan.md.
+        unis = [d for d in os.listdir(ccdir)
+                if os.path.isdir(os.path.join(ccdir, d))
+                and os.path.isfile(os.path.join(ccdir, d, "plan.md"))]
+        # Folders missing a plan.md.
+        for d in os.listdir(ccdir):
+            p = os.path.join(ccdir, d)
+            if os.path.isdir(p) and not os.path.isfile(os.path.join(p, "plan.md")):
+                warnings.append(f"secondary-brain/{cc}/{d}/ has no plan.md.")
+
+        actual = len(unis)
+        if cc in declared and declared[cc] != actual:
+            warnings.append(
+                f"index.md says {cc} has {declared[cc]} universities, but "
+                f"secondary-brain/{cc}/ has {actual} (folders with plan.md).")
+        elif cc not in declared and actual:
+            warnings.append(f"index.md has no count row for {cc} (found {actual}).")
+
+        # Each university folder should be linked in the country registry.
+        creg = os.path.join(ccdir, "index.md")
+        reg_txt = ""
+        if os.path.isfile(creg):
+            with open(creg, encoding="utf-8") as f:
+                reg_txt = f.read()
+        for u in unis:
+            if u not in reg_txt:
+                warnings.append(
+                    f"secondary-brain/{cc}/{u}/ is not listed in "
+                    f"secondary-brain/{cc}/index.md.")
+    return warnings
+
+
 def run_precommit():
     root = repo_root()
     try:
@@ -142,6 +195,8 @@ def run_precommit():
             except FileNotFoundError:
                 content = None
         errors += check(relpath, content)
+    for w in registry_warnings(root):
+        print(f"⚠ argus-guard: {w}", file=sys.stderr)
     if errors:
         print("✗ Argus governance checks failed (commit blocked):", file=sys.stderr)
         for e in errors:

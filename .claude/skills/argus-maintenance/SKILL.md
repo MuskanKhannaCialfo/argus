@@ -79,3 +79,7 @@ summary + checklists.
   non-markdown content files and warns on missing front matter.
 - **Humans:** a **git pre-commit** hook ([.githooks/pre-commit](../../../.githooks/pre-commit))
   runs the same checks; enable once with `git config core.hooksPath .githooks`.
+- **Registry sync (warning, non-blocking):** the pre-commit guard also warns when
+  the root `index.md` count ≠ the number of university folders, when a folder
+  lacks a `plan.md`, or when a folder isn't listed in its country registry. These
+  print as `⚠` but never block — fix them to keep registries honest.
