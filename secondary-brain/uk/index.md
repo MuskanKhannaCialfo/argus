@@ -13,8 +13,12 @@ Universities with playbooks in this country. One row per university.
 
 ## Adding a university
 
-1. Copy [template/university-template.md](../../template/university-template.md)
-   to `secondary-brain/uk/<slug>.md` (short slug, e.g. `oxford.md`).
-2. Fill the YAML header and all sections by researching the real site.
-3. Add a row to the table above (start at `draft`).
-4. Bump the United Kingdom count in the root [index.md](../../index.md).
+1. Create a folder `secondary-brain/uk/<slug>/` (short slug, e.g. `oxford/`).
+2. Copy [university-plan-template.md](../../template/university-plan-template.md)
+   to `<slug>/plan.md`; decide access methods and which source playbook owns
+   which fields.
+3. For each source, copy
+   [source-playbook-template.md](../../template/source-playbook-template.md) to
+   `<slug>/<source>.md` and fill it by researching the real site.
+4. Add a row to the table above linking `<slug>/plan.md` (start at `draft`).
+5. Bump the United Kingdom count in the root [index.md](../../index.md).

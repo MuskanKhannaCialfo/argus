@@ -10,14 +10,19 @@ Every agent loads context in this order, each layer narrowing the last:
 1. **primary-brain/** — global contracts (fields, output format, verification,
    scraping rules, glossary, examples). Read first, always.
 2. **This role file** — what *this* agent is responsible for.
-3. **The university playbook** (`secondary-brain/<cc>/<slug>.md`) — site-specific
-   instructions for the target university.
+3. **The university plan** (`secondary-brain/<cc>/<slug>/plan.md`) and the
+   relevant **source playbook(s)** (`secondary-brain/<cc>/<slug>/<source>.md`).
 
-> **Cold start.** If the task gives only a **URL** and no playbook exists yet for
-> that university, the [crawler](crawler.md) first decides how to crawl, then
-> **creates the playbook** (`secondary-brain/<cc>/<slug>.md`) from the
-> [template](../template/university-template.md) and writes it — before extracting
-> any values. See "Bootstrap" in [crawler.md](crawler.md).
+> A university is a **folder** with a `plan.md` plus one source playbook per
+> (source × [access method](../primary-brain/scraping-rules.md)) — because
+> different fields come from different sources fetched different ways (API, static
+> HTTP, headless/headed browser, PDF).
+
+> **Cold start.** If the task gives only a **URL** and no plan exists yet for that
+> university, the [crawler](crawler.md) first decides how to crawl (including the
+> access method per source), then **creates the plan + source playbooks** from the
+> [templates](../template/) and writes them — before extracting any values. See
+> "Bootstrap" in [crawler.md](crawler.md).
 
 ## The four roles
 

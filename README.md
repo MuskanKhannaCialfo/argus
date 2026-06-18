@@ -13,15 +13,21 @@ everywhere.
 
 - **[primary-brain/](primary-brain/)** — global knowledge every agent reads first:
   fields, output format, verification, scraping rules, glossary, examples.
-- **[secondary-brain/](secondary-brain/)** — one playbook per university,
-  **site-specific only**. Never duplicate global rules in a playbook.
+- **[secondary-brain/](secondary-brain/)** — one **folder** per university,
+  **site-specific only**. Each holds a `plan.md` (access strategy + which source
+  covers which fields) plus one source playbook per (source × access method),
+  because different fields come from different sources fetched different ways
+  (API, static HTTP, headless/headed browser, PDF). Never duplicate global rules.
 
 ## How an agent uses this repo
 
 1. **Read primary-brain/** — the contracts (what to collect, how to format, how to
    verify, how to behave).
-2. **Read the playbook** for the target university
-   (`secondary-brain/<cc>/<slug>.md`).
+2. **Read the plan** for the target university
+   (`secondary-brain/<cc>/<slug>/plan.md`), then the source playbook(s) that own
+   the fields you need. Given only a URL with no plan yet, the crawler first
+   decides how to crawl and **creates** the plan + playbooks (see
+   [agents/crawler.md](agents/crawler.md)).
 3. **Scrape → verify → return** following the role prompt in [agents/](agents/).
 
 The roles are separated: [crawler](agents/crawler.md) extracts,
@@ -56,13 +62,19 @@ argus/
 │   ├── README.md
 │   ├── sg/  uk/  us/
 │
-├── secondary-brain/          # per-university playbooks, by country
-│   ├── sg/index.md
+├── secondary-brain/          # per-university folders, by country
+│   ├── sg/
+│   │   ├── index.md          # country registry
+│   │   └── nus/              # one folder per university
+│   │       ├── plan.md       # access strategy + field coverage map
+│   │       ├── oam-web.md    # source playbook (static-http)
+│   │       └── fees.md       # source playbook (pdf)
 │   ├── uk/index.md
 │   └── us/index.md
 │
 └── template/
-    └── university-template.md
+    ├── university-plan-template.md
+    └── source-playbook-template.md
 ```
 
 ## Rules of thumb

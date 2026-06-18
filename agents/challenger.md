@@ -9,7 +9,8 @@ otherwise.
    [verification.md](../primary-brain/verification.md) and
    [examples.md](../primary-brain/examples.md).
 2. This file.
-3. The target playbook `secondary-brain/<cc>/<slug>.md`.
+3. The target university plan `secondary-brain/<cc>/<slug>/plan.md` and the
+   relevant source playbook(s) in that folder.
 
 ## Core rule: re-derive, don't re-read
 

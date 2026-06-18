@@ -6,8 +6,11 @@ see [primary-brain/fields.md](primary-brain/fields.md).
 ## Naming
 
 - **Country folders** — ISO 3166 alpha-2, lowercase (`sg`, `uk`, `us`).
-- **Playbook filenames** — short slug (`nus.md`, `oxford.md`, `mit.md`). The same
-  slug is reused in `ground-truth/<cc>/`.
+- **University folders** — short slug (`nus/`, `oxford/`, `mit/`) containing a
+  `plan.md` plus one source playbook per source (`oam-web.md`, `fees.md`, …). The
+  same slug is reused in `ground-truth/<cc>/`.
+- **Source playbooks** — named for the source, not the field (`fees.md`,
+  `oam-web.md`), since one source often covers several fields.
 - **Dates in content** — ISO `YYYY-MM-DD`.
 - **Money** — amount + ISO 4217 currency code.
 
@@ -37,13 +40,17 @@ A playbook flagged `needs-repair` is re-scraped only after
 
 ## Adding a university (recap)
 
-1. Copy [template/university-template.md](template/university-template.md) →
-   `secondary-brain/<cc>/<slug>.md`.
-2. Research the real site; fill the header and every section.
-3. Add a row to `secondary-brain/<cc>/index.md` (status `draft`).
-4. Bump the country count in [index.md](index.md).
-5. Optionally seed [ground-truth/<cc>/<slug>.md](ground-truth/README.md).
-6. Commit separately: `feat: add <university> playbook`.
+1. Create `secondary-brain/<cc>/<slug>/`.
+2. Copy [template/university-plan-template.md](template/university-plan-template.md)
+   → `<slug>/plan.md`; decide access methods and the field coverage map.
+3. For each source, copy
+   [template/source-playbook-template.md](template/source-playbook-template.md)
+   → `<slug>/<source>.md`; research the real site and fill every section.
+4. Add a row linking `<slug>/plan.md` to `secondary-brain/<cc>/index.md` (status
+   `draft`).
+5. Bump the country count in [index.md](index.md).
+6. Optionally seed [ground-truth/<cc>/<slug>.md](ground-truth/README.md).
+7. Commit separately: `feat: add <university> playbook`.
 
 ## Adding a field
 

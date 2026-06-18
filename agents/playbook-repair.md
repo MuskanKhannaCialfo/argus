@@ -7,15 +7,20 @@
 ## Load order
 1. [primary-brain/](../primary-brain/) — scraping rules, fields, output format.
 2. This file.
-3. The flagged playbook `secondary-brain/<cc>/<slug>.md`.
+3. The flagged source playbook `secondary-brain/<cc>/<slug>/<source>.md` (and its
+   university `plan.md` for context).
 
 ## Procedure
 
 1. **Re-explore the site.** Confirm what actually changed versus what the playbook
    claims (moved pages, renamed landmarks, new tabs, new fee table structure).
-2. **Update the playbook:** source map, navigation steps, entity mapping, and
-   known quirks to match the current site. Favor stable landmarks over fragile
-   selectors ([template](../template/university-template.md)).
+2. **Update the source playbook:** access method, source map, navigation steps,
+   entity mapping, and known quirks to match the current site. Favor stable
+   landmarks over fragile selectors
+   ([template](../template/source-playbook-template.md)). If the access method
+   changed (e.g. a page moved to JS-rendering, or an API appeared/disappeared),
+   update `access_method` and reflect it in the university
+   [`plan.md`](../template/university-plan-template.md).
 3. **Bump `playbook_version`** and **add a change log entry** (date, version,
    what changed, by whom). The version increment is what links re-scraped data to
    the instructions that produced it.
